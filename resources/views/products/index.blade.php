@@ -4,11 +4,21 @@
 <div class="d-flex align-items-center justify-content-between mb-4">
     <div>
         <h1 class="h5 mb-0 fw-600">Produk</h1>
-        <p class="page-meta mb-0">Kelola daftar produk dan inventori</p>
+        <p class="page-meta mb-0">
+            @if(auth()->user()->isAdminGudang())
+                Kelola daftar produk dan inventori
+            @elseif(auth()->user()->isPemilik())
+                Daftar seluruh produk
+            @else
+                Daftar produk (hanya lihat)
+            @endif
+        </p>
     </div>
+    @if(auth()->user()->isAdminGudang())
     <button class="btn-accent" data-bs-toggle="modal" data-bs-target="#modalAdd">
         <i class="bi bi-plus-lg"></i> Tambah Produk
     </button>
+    @endif
 </div>
 
 <div class="card-box mb-4">
@@ -73,6 +83,7 @@
                     <td class="price">Rp {{ number_format($p->inventory->selling_price ?? 0, 0, ',', '.') }}</td>
                     <td>
                         <div class="action-cell">
+                            @if(auth()->user()->isAdminGudang())
                             <button class="btn-icon-sm" onclick="openStockModal({{ $p->id }}, '{{ addslashes($p->name) }}')" title="Operasi Stok">
                                 <i class="bi bi-arrow-repeat"></i>
                             </button>
@@ -85,6 +96,9 @@
                                     <i class="bi bi-trash"></i>
                                 </button>
                             </form>
+                            @else
+                            <span class="page-meta" style="color:#cbd5e1;">—</span>
+                            @endif
                         </div>
                     </td>
                 </tr>
@@ -110,6 +124,7 @@
 </div>
 
 <!-- Stock Modal -->
+@if(auth()->user()->isAdminGudang())
 <div class="modal fade" id="modalStock" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -121,8 +136,10 @@
         </div>
     </div>
 </div>
+@endif
 
 <!-- Add Product Modal -->
+@if(auth()->user()->isAdminGudang())
 <div class="modal fade" id="modalAdd" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <form method="POST" action="{{ route('products.store') }}">
@@ -203,8 +220,10 @@
         </form>
     </div>
 </div>
+@endif
 
 <!-- Edit Product Modal -->
+@if(auth()->user()->isAdminGudang())
 <div class="modal fade" id="modalEdit" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <form method="POST" id="formEdit" action="">
@@ -223,6 +242,7 @@
         </form>
     </div>
 </div>
+@endif
 
 <script>
 const productData = @json($products->items());

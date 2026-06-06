@@ -4,11 +4,19 @@
 <div class="d-flex align-items-center justify-content-between mb-4">
     <div>
         <h1 class="h5 mb-0 fw-600">Brand</h1>
-        <p class="page-meta mb-0">Kelola brand / merek produk</p>
+        <p class="page-meta mb-0">
+            @if(auth()->user()->is_admin_gudang)
+                Kelola brand / merek produk
+            @else
+                Daftar brand
+            @endif
+        </p>
     </div>
+    @if(auth()->user()->is_admin_gudang)
     <button class="btn-accent" data-bs-toggle="modal" data-bs-target="#modalAdd">
         <i class="bi bi-plus-lg"></i> Tambah Brand
     </button>
+    @endif
 </div>
 
 <div class="row g-4">
@@ -45,6 +53,7 @@
                             </td>
                             <td>
                                 <div class="action-cell">
+                                    @if(auth()->user()->is_admin_gudang)
                                     <button class="btn-icon-sm" onclick="editBrand({{ $brand->id }}, '{{ addslashes($brand->name) }}')" title="Edit">
                                         <i class="bi bi-pencil"></i>
                                     </button>
@@ -52,6 +61,9 @@
                                         @csrf @method('DELETE')
                                         <button type="submit" class="btn-icon-sm danger" title="Hapus"><i class="bi bi-trash"></i></button>
                                     </form>
+                                    @else
+                                    <span class="page-meta" style="color:#cbd5e1;">—</span>
+                                    @endif
                                 </div>
                             </td>
                         </tr>
@@ -79,6 +91,7 @@
 </div>
 
 <!-- Add Modal -->
+@if(auth()->user()->is_admin_gudang)
 <div class="modal fade" id="modalAdd" tabindex="-1">
     <div class="modal-dialog">
         <form method="POST" action="{{ route('brands.store') }}">
@@ -102,8 +115,10 @@
         </form>
     </div>
 </div>
+@endif
 
 <!-- Edit Modal -->
+@if(auth()->user()->is_admin_gudang)
 <div class="modal fade" id="modalEdit" tabindex="-1">
     <div class="modal-dialog">
         <form method="POST" id="formEditBrand" action="">
@@ -127,6 +142,7 @@
         </form>
     </div>
 </div>
+@endif
 
 <script>
 function editBrand(id, name) {

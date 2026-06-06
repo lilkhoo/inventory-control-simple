@@ -31,4 +31,14 @@ class Transaction extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function scopeInStock($query)
+    {
+        return $query->where('type', 'stock_in');
+    }
+
+    public function scopeOutStock($query)
+    {
+        return $query->where('type', 'stock_out');
+    }
 }

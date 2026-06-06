@@ -325,6 +325,7 @@
     </a>
 
     <div class="sidebar-section">
+        @if(auth()->user()->isAdminGudang)
         <div class="sidebar-label">Menu Utama</div>
         <a href="{{ route('dashboard') }}" class="sidebar-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
             <i class="bi bi-grid-1x2"></i> Dashboard
@@ -346,6 +347,34 @@
         <a href="{{ route('suppliers.index') }}" class="sidebar-item {{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
             <i class="bi bi-truck"></i> Supplier
         </a>
+        @elseif(auth()->user()->isPemilik)
+        <div class="sidebar-label">Laporan</div>
+        <a href="{{ route('reports.index') }}" class="sidebar-item {{ request()->routeIs('reports.index') ? 'active' : '' }}">
+            <i class="bi bi-file-earmark-bar-graph"></i> Laporan
+        </a>
+        <a href="{{ route('reports.stock') }}" class="sidebar-item {{ request()->routeIs('reports.stock') ? 'active' : '' }}">
+            <i class="bi bi-box-seam"></i> Laporan Stok
+        </a>
+        <a href="{{ route('reports.supplier') }}" class="sidebar-item {{ request()->routeIs('reports.supplier') ? 'active' : '' }}">
+            <i class="bi bi-truck"></i> Laporan Supplier
+        </a>
+
+        <div class="sidebar-label" style="margin-top:12px;">View Only</div>
+        <a href="{{ route('products.index') }}" class="sidebar-item {{ request()->routeIs('products.*') ? 'active' : '' }}">
+            <i class="bi bi-box"></i> Produk
+        </a>
+        <a href="{{ route('transactions.index') }}" class="sidebar-item {{ request()->routeIs('transactions.*') ? 'active' : '' }}">
+            <i class="bi bi-arrow-left-right"></i> Transaksi
+        </a>
+        @elseif(auth()->user()->isKaryawan)
+        <div class="sidebar-label">View Only</div>
+        <a href="{{ route('products.index') }}" class="sidebar-item {{ request()->routeIs('products.*') ? 'active' : '' }}">
+            <i class="bi bi-box"></i> Produk
+        </a>
+        <a href="{{ route('transactions.index') }}" class="sidebar-item {{ request()->routeIs('transactions.*') ? 'active' : '' }}">
+            <i class="bi bi-arrow-left-right"></i> Transaksi
+        </a>
+        @endif
     </div>
 
     <div class="sidebar-footer">
@@ -353,7 +382,7 @@
             <div class="av">{{ substr(auth()->user()->name, 0, 1) }}</div>
             <div class="info">
                 <div class="name">{{ auth()->user()->name }}</div>
-                <div class="role">Administrator</div>
+                <div class="role">{{ auth()->user()->role_label }}</div>
             </div>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf

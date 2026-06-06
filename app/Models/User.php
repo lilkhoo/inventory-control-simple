@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -42,4 +43,48 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    /**
+     * Get the role display label.
+     */
+    public function getRoleLabelAttribute(): string
+    {
+        return match($this->role) {
+            'admin_gudang' => 'Admin Gudang',
+            'karyawan' => 'Karyawan',
+            'pemilik' => 'Pemilik',
+            default => 'User',
+        };
+    }
+
+    public function isAdminGudang(): bool
+    {
+        return $this->role === 'admin_gudang';
+    }
+
+    public function isKaryawan(): bool
+    {
+        return $this->role === 'karyawan';
+    }
+
+    public function isPemilik(): bool
+    {
+        return $this->role === 'pemilik';
+    }
+
+    // Accessors — allow property-style access: $user->isAdmin_gudang
+    public function getIsAdminGudangAttribute(): bool
+    {
+        return $this->isAdminGudang();
+    }
+
+    public function getIsKaryawanAttribute(): bool
+    {
+        return $this->isKaryawan();
+    }
+
+    public function getIsPemilikAttribute(): bool
+    {
+        return $this->isPemilik();
+    }
 }

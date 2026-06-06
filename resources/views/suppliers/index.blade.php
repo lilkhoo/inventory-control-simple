@@ -4,11 +4,19 @@
 <div class="d-flex align-items-center justify-content-between mb-4">
     <div>
         <h1 class="h5 mb-0 fw-600">Supplier</h1>
-        <p class="page-meta mb-0">Kelola data supplier /vendor</p>
+        <p class="page-meta mb-0">
+            @if(auth()->user()->is_admin_gudang)
+                Kelola data supplier /vendor
+            @else
+                Daftar supplier
+            @endif
+        </p>
     </div>
+    @if(auth()->user()->is_admin_gudang)
     <button class="btn-accent" data-bs-toggle="modal" data-bs-target="#modalAdd">
         <i class="bi bi-plus-lg"></i> Tambah Supplier
     </button>
+    @endif
 </div>
 
 <div class="card-box mb-4">
@@ -42,6 +50,7 @@
                     <td><span class="badge-pill purple">{{ $sup->products->count() }}</span></td>
                     <td>
                         <div class="action-cell">
+                            @if(auth()->user()->is_admin_gudang)
                             <button class="btn-icon-sm" onclick="editSupplier({{ $sup->id }})" title="Edit">
                                 <i class="bi bi-pencil"></i>
                             </button>
@@ -51,6 +60,9 @@
                                     <i class="bi bi-trash"></i>
                                 </button>
                             </form>
+                            @else
+                            <span class="page-meta" style="color:#cbd5e1;">—</span>
+                            @endif
                         </div>
                     </td>
                 </tr>
@@ -76,6 +88,7 @@
 </div>
 
 <!-- Add Supplier Modal -->
+@if(auth()->user()->is_admin_gudang)
 <div class="modal fade" id="modalAdd" tabindex="-1">
     <div class="modal-dialog">
         <form method="POST" action="{{ route('suppliers.store') }}">
@@ -117,8 +130,10 @@
         </form>
     </div>
 </div>
+@endif
 
 <!-- Edit Supplier Modal -->
+@if(auth()->user()->is_admin_gudang)
 <div class="modal fade" id="modalEdit" tabindex="-1">
     <div class="modal-dialog">
         <form method="POST" id="formEdit" action="">
@@ -160,6 +175,7 @@
         </form>
     </div>
 </div>
+@endif
 
 <script>
 const suppliersData = @json($suppliersData);

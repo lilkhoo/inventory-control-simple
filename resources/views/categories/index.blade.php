@@ -4,11 +4,19 @@
 <div class="d-flex align-items-center justify-content-between mb-4">
     <div>
         <h1 class="h5 mb-0 fw-600">Kategori</h1>
-        <p class="page-meta mb-0">Kelola kategori produk</p>
+        <p class="page-meta mb-0">
+            @if(auth()->user()->is_admin_gudang)
+                Kelola kategori produk
+            @else
+                Daftar kategori
+            @endif
+        </p>
     </div>
+    @if(auth()->user()->is_admin_gudang)
     <button class="btn-accent" data-bs-toggle="modal" data-bs-target="#modalAdd">
         <i class="bi bi-plus-lg"></i> Tambah Kategori
     </button>
+    @endif
 </div>
 
 <div class="row g-4">
@@ -40,6 +48,7 @@
                             </td>
                             <td>
                                 <div class="action-cell">
+                                    @if(auth()->user()->is_admin_gudang)
                                     <button class="btn-icon-sm" onclick="editCat({{ $cat->id }}, '{{ addslashes($cat->name) }}', '{{ addslashes($cat->description ?? '') }}')" title="Edit">
                                         <i class="bi bi-pencil"></i>
                                     </button>
@@ -47,6 +56,9 @@
                                         @csrf @method('DELETE')
                                         <button type="submit" class="btn-icon-sm danger" title="Hapus"><i class="bi bi-trash"></i></button>
                                     </form>
+                                    @else
+                                    <span class="page-meta" style="color:#cbd5e1;">—</span>
+                                    @endif
                                 </div>
                             </td>
                         </tr>
@@ -74,6 +86,7 @@
 </div>
 
 <!-- Add Modal -->
+@if(auth()->user()->is_admin_gudang)
 <div class="modal fade" id="modalAdd" tabindex="-1">
     <div class="modal-dialog">
         <form method="POST" action="{{ route('categories.store') }}">
@@ -101,8 +114,10 @@
         </form>
     </div>
 </div>
+@endif
 
 <!-- Edit Modal -->
+@if(auth()->user()->is_admin_gudang)
 <div class="modal fade" id="modalEdit" tabindex="-1">
     <div class="modal-dialog">
         <form method="POST" id="formEditCat" action="">
@@ -130,6 +145,7 @@
         </form>
     </div>
 </div>
+@endif
 
 <script>
 function editCat(id, name, desc) {
